@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omegaverse Quiz</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a12;
+      --bg-secondary: #1a1a2e;
+      --text-primary: #e8e6f0;
+      --accent-primary: #7c3aed;
+      --accent-secondary: #c084fc;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      font-family: 'Crimson Text', Georgia, serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+    
+    .font-title {
+      font-family: 'Cinzel', serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, #16213e 100%);
+    }
+    
+    .glass-card {
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .glow-text {
+      text-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 40px rgba(124, 58, 237, 0.3);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 40px rgba(124, 58, 237, 0.3); }
+      50% { text-shadow: 0 0 30px rgba(124, 58, 237, 0.8), 0 0 60px rgba(124, 58, 237, 0.6); }
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #9333ea);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+    }
+    
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--accent-primary);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(124, 58, 237, 0.2);
+      transform: scale(1.05);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 2s infinite;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.7); }
+    }
+    
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(2deg); }
+      75% { transform: translateY(-10px) rotate(-2deg); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-3deg); }
+      50% { transform: translateX(5px) rotate(3deg); }
+      75% { transform: translateX(-5px) rotate(-3deg); }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.1); }
+    }
+    
+    .wolf-icon {
+      filter: drop-shadow(0 0 10px currentColor);
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.5s ease;
+    }
+    
+    .option-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      animation: slideUp 0.4s ease-out backwards;
+    }
+    
+    .option-card:nth-child(1) { animation-delay: 0s; }
+    .option-card:nth-child(2) { animation-delay: 0.1s; }
+    .option-card:nth-child(3) { animation-delay: 0.2s; }
+    .option-card:nth-child(4) { animation-delay: 0.3s; }
+    
+    .option-card:hover {
+      transform: scale(1.02);
+      border-color: var(--accent-primary);
+      background: rgba(124, 58, 237, 0.1);
+    }
+    
+    .option-card.selected {
+      border-color: var(--accent-secondary);
+      background: rgba(124, 58, 237, 0.2);
+      box-shadow: 0 0 20px rgba(192, 132, 252, 0.4);
+    }
+    
+    .image-placeholder {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(192, 132, 252, 0.1));
+      border: 2px dashed rgba(124, 58, 237, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-secondary);
+    }
+    
+    .result-alpha { --result-color: #ef4444; }
+    .result-beta { --result-color: #22c55e; }
+    .result-omega { --result-color: #3b82f6; }
+    .result-enigma { --result-color: #a855f7; }
+    
+    .scroll-container {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .wolf-icon {
+      filter: drop-shadow(0 0 10px currentColor);
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .tutorial-slide {
+      animation: fadeIn 0.4s ease-out;
+    }
+    
+    @keyframes spinRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .star-burst {
+      position: absolute;
+      animation: starBurst 0.6s ease-out forwards;
+    }
+    
+    @keyframes starBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="gradient-bg min-h-full scroll-container relative">
+   <!-- Stars Background -->
+   <div class="stars" id="stars"></div><!-- Main Content -->
+   <div class="relative z-10 min-h-full flex flex-col">
+    <!-- Language Selection Screen -->
+    <section id="language-screen" class="min-h-full flex items-center justify-center p-4">
+     <div class="glass-card rounded-2xl p-8 md:p-12 max-w-lg w-full text-center fade-in">
+      <div class="mb-8">
+       <svg class="w-20 h-20 mx-auto mb-4 text-purple-400 wolf-icon" viewbox="0 0 100 100" fill="currentColor">
+        <path d="M50 10 L30 35 L10 45 L25 60 L20 90 L50 75 L80 90 L75 60 L90 45 L70 35 Z" /> <circle cx="35" cy="45" r="5" fill="#0a0a12" /> <circle cx="65" cy="45" r="5" fill="#0a0a12" /> <path d="M45 60 Q50 65 55 60" stroke="#0a0a12" stroke-width="2" fill="none" />
+       </svg>
+       <h1 class="font-title text-3xl md:text-4xl font-bold glow-text mb-2" id="main-title">Omegaverse Quiz</h1>
+       <p class="text-purple-300 text-lg">🌙 Discover Your True Nature 🌙</p>
+      </div>
+      <p class="text-gray-300 mb-8">Choose your language / Choisissez votre langue</p>
+      <div class="space-y-4">
+       <button id="btn-en" class="btn-primary w-full py-4 px-6 rounded-xl text-white font-semibold text-lg flex items-center justify-center gap-3"> <span class="text-2xl">🇬🇧</span> English </button> <button id="btn-fr" class="btn-secondary w-full py-4 px-6 rounded-xl text-purple-300 font-semibold text-lg flex items-center justify-center gap-3"> <span class="text-2xl">🇫🇷</span> Français </button>
+      </div>
+     </div>
+    </section><!-- Privacy Policy Screen -->
+    <section id="privacy-screen" class="min-h-full flex items-center justify-center p-4 hidden">
+     <div class="glass-card rounded-2xl p-6 md:p-10 max-w-2xl w-full fade-in">
+      <div class="text-center mb-6">
+       <span class="text-5xl">🔒</span>
+       <h2 class="font-title text-2xl md:text-3xl font-bold text-purple-300 mt-4" data-i18n="privacy_title">Privacy Policy</h2>
+      </div>
+      <div class="bg-black/30 rounded-xl p-5 mb-6 max-h-64 overflow-y-auto scroll-container">
+       <div class="space-y-4 text-gray-300 text-sm md:text-base">
+        <p data-i18n="privacy_intro"><strong class="text-purple-400">Welcome!</strong> Before you begin your journey into the Omegaverse, please read the following important information:</p>
+        <div class="border-l-2 border-purple-500 pl-4">
+         <h3 class="text-purple-300 font-semibold mb-2" data-i18n="privacy_no_data_title">🚫 No Data Collection</h3>
+         <p data-i18n="privacy_no_data">We do NOT collect, store, or share any personal information. Your quiz answers are processed locally in your browser and are never sent to any server.</p>
+        </div>
+        <div class="border-l-2 border-purple-500 pl-4">
+         <h3 class="text-purple-300 font-semibold mb-2" data-i18n="privacy_entertainment_title">🎮 Entertainment Only</h3>
+         <p data-i18n="privacy_entertainment">This quiz is created purely for entertainment purposes. The results are fictional and based on the Omegaverse universe, a popular fiction genre. They do not reflect real personality traits or characteristics.</p>
+        </div>
+        <div class="border-l-2 border-purple-500 pl-4">
+         <h3 class="text-purple-300 font-semibold mb-2" data-i18n="privacy_cookies_title">🍪 No Cookies</h3>
+         <p data-i18n="privacy_cookies">This website does not use cookies or tracking technologies.</p>
+        </div>
+        <div class="border-l-2 border-purple-500 pl-4">
+         <h3 class="text-purple-300 font-semibold mb-2" data-i18n="privacy_age_title">👤 For All Ages</h3>
+         <p data-i18n="privacy_age">This content is appropriate for all audiences and contains no explicit material.</p>
+        </div>
+       </div>
+      </div>
+      <div class="flex items-start gap-3 mb-6 p-4 bg-purple-900/30 rounded-xl">
+       <input type="checkbox" id="accept-privacy" class="w-5 h-5 mt-1 accent-purple-500 cursor-pointer"> <label for="accept-privacy" class="text-gray-300 cursor-pointer" data-i18n="privacy_accept"> I understand that this is for entertainment only and that no personal data is collected. </label>
+      </div><button id="privacy-continue-btn" onclick="acceptPrivacy()" disabled class="btn-primary w-full py-4 px-6 rounded-xl text-white font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none" data-i18n="continue_btn"> Continue </button>
+     </div>
+    </section><!-- Introduction/Tutorial Screen -->
+    <section id="intro-screen" class="min-h-full p-4 hidden">
+     <div class="max-w-4xl mx-auto py-8">
+      <div class="glass-card rounded-2xl p-6 md:p-10 fade-in">
+       <div class="text-center mb-8">
+        <h2 class="font-title text-2xl md:text-3xl font-bold glow-text mb-2" data-i18n="intro_title">What is the Omegaverse?</h2>
+        <p class="text-purple-300" data-i18n="intro_subtitle">An interactive guide to understanding your destiny</p>
+       </div><!-- Tutorial Slides -->
+       <div id="tutorial-container">
+        <!-- Slide 1 -->
+        <div class="tutorial-slide" data-slide="0">
+         <div class="image-placeholder w-full h-48 md:h-64 rounded-xl mb-6 overflow-hidden relative group">
+          <img id="slide1-img" src="images/slide1.jpg" alt="Omegaverse world" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+         </div>
+         <h3 class="font-title text-xl text-purple-300 mb-3" data-i18n="slide1_title">The World of Omegaverse</h3>
+         <p class="text-gray-300" data-i18n="slide1_text">The Omegaverse is a fascinating alternate universe where humans have secondary genders beyond male and female. This world features a unique hierarchy inspired by wolf pack dynamics, creating rich storytelling possibilities in fiction, manga, and fan works.</p>
+        </div><!-- Slide 2 -->
+        <div class="tutorial-slide hidden" data-slide="1">
+         <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="image-placeholder h-32 md:h-40 rounded-xl flex flex-col items-center justify-center">
+           <span class="text-4xl">🔥</span> <span class="text-xs mt-1">Alpha</span>
+          </div>
+          <div class="image-placeholder h-32 md:h-40 rounded-xl flex flex-col items-center justify-center">
+           <span class="text-4xl">⚖️</span> <span class="text-xs mt-1">Beta</span>
+          </div>
+          <div class="image-placeholder h-32 md:h-40 rounded-xl flex flex-col items-center justify-center">
+           <span class="text-4xl">💙</span> <span class="text-xs mt-1">Omega</span>
+          </div>
+         </div>
+         <h3 class="font-title text-xl text-purple-300 mb-3" data-i18n="slide2_title">The Three Main Dynamics</h3>
+         <p class="text-gray-300" data-i18n="slide2_text"><strong class="text-red-400">Alphas</strong> are natural leaders, dominant and protective. <strong class="text-green-400">Betas</strong> are balanced individuals who form the majority. <strong class="text-blue-400">Omegas</strong> are nurturing souls with strong emotional intelligence. Each has unique strengths!</p>
+        </div><!-- Slide 3 -->
+        <div class="tutorial-slide hidden" data-slide="2">
+         <div class="image-placeholder w-full h-48 md:h-64 rounded-xl mb-6 overflow-hidden relative group">
+          <img id="slide3-img" src="images/slide3.jpg" alt="Enigma" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+         </div>
+         <h3 class="font-title text-xl text-purple-300 mb-3" data-i18n="slide3_title">The Mysterious Enigma</h3>
+         <p class="text-gray-300" data-i18n="slide3_text">Beyond the three main dynamics exists an extremely rare type: the <strong class="text-purple-400">Enigma</strong>. These individuals defy classification, possessing traits from all dynamics. They are unpredictable, powerful, and shrouded in mystery. Only 1 in 10,000 are Enigmas!</p>
+        </div><!-- Slide 4 -->
+        <div class="tutorial-slide hidden" data-slide="3">
+         <div class="image-placeholder w-full h-48 md:h-64 rounded-xl mb-6 overflow-hidden relative group">
+          <img id="slide4-img" src="images/slide4.jpg" alt="Quiz" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+         </div>
+         <h3 class="font-title text-xl text-purple-300 mb-3" data-i18n="slide4_title">Ready for Your Quiz?</h3>
+         <p class="text-gray-300" data-i18n="slide4_text">You'll answer 10 questions about your personality, instincts, and preferences. Answer honestly - there are no wrong answers! Your responses will reveal which dynamic resonates most with your soul. The moon awaits your discovery! 🌙</p>
+        </div>
+       </div><!-- Tutorial Navigation -->
+       <div class="flex items-center justify-between mt-8">
+        <button onclick="prevSlide()" id="prev-slide-btn" class="btn-secondary py-2 px-4 rounded-lg text-purple-300 hidden"> ← <span data-i18n="previous">Previous</span> </button>
+        <div class="flex gap-2" id="slide-dots">
+         <span class="w-2 h-2 rounded-full bg-purple-500"></span> <span class="w-2 h-2 rounded-full bg-purple-900"></span> <span class="w-2 h-2 rounded-full bg-purple-900"></span> <span class="w-2 h-2 rounded-full bg-purple-900"></span>
+        </div><button onclick="nextSlide()" id="next-slide-btn" class="btn-primary py-2 px-6 rounded-lg text-white"> <span data-i18n="next">Next</span> → </button>
+       </div>
+      </div>
+     </div>
+    </section><!-- Promo Screen -->
+    <section id="promo-screen" class="min-h-full flex items-center justify-center p-4 hidden">
+     <div class="glass-card rounded-2xl p-6 md:p-10 max-w-lg w-full text-center fade-in">
+      <div class="image-placeholder w-32 h-32 rounded-full mx-auto mb-6">
+       <span class="text-5xl">🎬</span>
+      </div>
+      <h2 class="font-title text-2xl md:text-3xl font-bold text-purple-300 mb-4" data-i18n="promo_title">Before You Begin...</h2>
+      <p class="text-gray-300 mb-6" data-i18n="promo_text">Love Omegaverse content? Don't miss out on my bl edits!!!</p>
+      <div class="bg-gradient-to-r from-purple-900/50 to-pink-900/50 rounded-xl p-6 mb-6">
+       <p class="text-lg text-white mb-2" data-i18n="promo_subscribe">Subscribe to</p>
+       <h3 class="font-title text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-3" id="channel-name">Krismeow</h3>
+       <p class="text-purple-200 text-sm" data-i18n="promo_content">✨ Fujoshi Girl (>⩊<)✨</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+       <a href="https://www.youtube.com/channel/UCD5a6vntQBSRqZWbPjNo1ig?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary flex-1 py-3 px-6 rounded-xl text-white font-semibold flex items-center justify-center gap-2">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg><span data-i18n="subscribe_btn">Subscribe</span> </a> <button onclick="skipPromo()" class="btn-secondary flex-1 py-3 px-6 rounded-xl text-purple-300 font-semibold" data-i18n="skip_btn"> Skip for now </button>
+      </div>
+     </div>
+    </section><!-- Quiz Screen -->
+    <section id="quiz-screen" class="min-h-full p-4 hidden">
+     <div class="max-w-2xl mx-auto py-8">
+      <div class="glass-card rounded-2xl p-6 md:p-8 fade-in">
+       <!-- Progress Bar -->
+       <div class="mb-6">
+        <div class="flex justify-between text-sm text-gray-400 mb-2">
+         <span data-i18n="question">Question</span> <span id="question-counter">1/10</span>
+        </div>
+        <div class="h-2 bg-purple-900/50 rounded-full overflow-hidden">
+         <div id="progress-bar" class="progress-bar h-full rounded-full" style="width: 10%"></div>
+        </div>
+       </div><!-- Question -->
+       <div id="question-container">
+        <h3 id="question-text" class="font-title text-xl md:text-2xl text-white mb-6 text-center"></h3>
+        <div id="options-container" class="space-y-3">
+         <!-- Options will be inserted here -->
+        </div>
+       </div><!-- Navigation -->
+       <div class="flex justify-between mt-8">
+        <button onclick="prevQuestion()" id="prev-q-btn" class="btn-secondary py-2 px-4 rounded-lg text-purple-300 hidden"> ← <span data-i18n="back">Back</span> </button>
+        <div></div><button onclick="nextQuestion()" id="next-q-btn" class="btn-primary py-2 px-6 rounded-lg text-white hidden"> <span data-i18n="next">Next</span> → </button>
+       </div>
+      </div><!-- Fun Facts -->
+      <div class="mt-6 text-center">
+       <p id="fun-fact" class="text-purple-400 text-sm italic"></p>
+      </div>
+     </div>
+    </section><!-- Results Screen -->
+    <section id="results-screen" class="min-h-full p-4 hidden">
+     <div class="max-w-2xl mx-auto py-8">
+      <div id="result-card" class="glass-card rounded-2xl p-6 md:p-10 text-center fade-in">
+       <div class="mb-6">
+        <span id="result-icon" class="text-7xl md:text-8xl block mb-4"></span>
+        <h2 class="font-title text-3xl md:text-4xl font-bold glow-text mb-2" data-i18n="result_title">Your Result</h2>
+       </div>
+       <div id="result-type" class="text-4xl md:text-5xl font-title font-bold mb-4"></div>
+       <div class="image-placeholder w-full h-48 md:h-64 rounded-xl mb-6 overflow-hidden">
+        <img id="result-img" src="images/result.jpg" alt="Result" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+       </div>
+       <p id="result-description" class="text-gray-300 text-lg mb-6"></p>
+       <div id="result-traits" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        <!-- Traits will be inserted here -->
+       </div><!-- Score Breakdown -->
+       <div class="bg-black/30 rounded-xl p-4 mb-6">
+        <h4 class="text-purple-300 font-semibold mb-3" data-i18n="score_breakdown">Your Dynamic Breakdown</h4>
+        <div id="score-bars" class="space-y-2">
+         <!-- Score bars will be inserted here -->
+        </div>
+       </div>
+       <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="restartQuiz()" class="btn-primary flex-1 py-3 px-6 rounded-xl text-white font-semibold"> 🔄 <span data-i18n="retake">Retake Quiz</span> </button> <button onclick="shareResult()" class="btn-secondary flex-1 py-3 px-6 rounded-xl text-purple-300 font-semibold"> 📤 <span data-i18n="share">Share Result</span> </button>
+       </div><!-- Final CTA -->
+       <div class="mt-8 pt-6 border-t border-purple-900/50">
+        <p class="text-gray-400 mb-3" data-i18n="enjoyed">Enjoyed this quiz?</p><a href="https://www.youtube.com/channel/UCD5a6vntQBSRqZWbPjNo1ig?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors"> <span data-i18n="follow_more">Follow</span> <strong id="channel-name-footer">Krismeow</strong> <span data-i18n="for_more">for more!</span> 🌙 </a>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+    // ========== CONFIGURATION ==========
+    const defaultConfig = {
+      main_title: 'Omegaverse Quiz',
+      channel_name: 'Krismeow',
+      youtube_url: 'https://www.youtube.com/channel/UCD5a6vntQBSRqZWbPjNo1ig?sub_confirmation=1',
+      background_color: '#0a0a12',
+      surface_color: '#1a1a2e',
+      text_color: '#e8e6f0',
+      accent_color: '#7c3aed',
+      accent_secondary: '#c084fc',
+      font_family: 'Crimson Text',
+      font_size: 16
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // ========== TRANSLATIONS ==========
+    const translations = {
+      en: {
+        privacy_title: "Privacy Policy",
+        privacy_intro: "<strong class='text-purple-400'>Welcome!</strong> Before you begin your journey into the Omegaverse, please read the following important information:",
+        privacy_no_data_title: "🚫 No Data Collection",
+        privacy_no_data: "We do NOT collect, store, or share any personal information. Your quiz answers are processed locally in your browser and are never sent to any server.",
+        privacy_entertainment_title: "🎮 Entertainment Only",
+        privacy_entertainment: "This quiz is created purely for entertainment purposes. The results are fictional and based on the Omegaverse universe, a popular fiction genre. They do not reflect real personality traits or characteristics.",
+        privacy_cookies_title: "🍪 No Cookies",
+        privacy_cookies: "This website does not use cookies or tracking technologies.",
+        privacy_age_title: "👤 For All Ages",
+        privacy_age: "This content is appropriate for all audiences and contains no explicit material.",
+        privacy_accept: "I understand that this is for entertainment only and that no personal data is collected.",
+        continue_btn: "Continue",
+        intro_title: "What is the Omegaverse?",
+        intro_subtitle: "An interactive guide to understanding your destiny",
+        image_placeholder: "Add your image here",
+        slide1_title: "The World of Omegaverse",
+        slide1_text: "The Omegaverse is a fascinating alternate universe where humans have secondary genders beyond male and female. This world features a unique hierarchy inspired by wolf pack dynamics, creating rich storytelling possibilities in fiction, manga, and fan works.",
+        slide2_title: "The Three Main Dynamics",
+        slide2_text: "<strong class='text-red-400'>Alphas</strong> are natural leaders, dominant and protective. <strong class='text-green-400'>Betas</strong> are balanced individuals who form the majority. <strong class='text-blue-400'>Omegas</strong> are nurturing souls with strong emotional intelligence. Each has unique strengths!",
+        slide3_title: "The Mysterious Enigma",
+        slide3_text: "Beyond the three main dynamics exists an extremely rare type: the <strong class='text-purple-400'>Enigma</strong>. These individuals defy classification, possessing traits from all dynamics. They are unpredictable, powerful, and shrouded in mystery. Only 1 in 10,000 are Enigmas!",
+        slide4_title: "Ready for Your Quiz?",
+        slide4_text: "You'll answer 10 questions about your personality, instincts, and preferences. Answer honestly - there are no wrong answers! Your responses will reveal which dynamic resonates most with your soul. The moon awaits your discovery! 🌙",
+        previous: "Previous",
+        next: "Next",
+        start_quiz: "Start Quiz",
+        promo_title: "Before You Begin...",
+        promo_text: "Love Omegaverse content? Don't miss out my bl edits (I love Passion)",
+        promo_subscribe: "Subscribe to",
+        promo_content: "✨ A Fujoshi Girl✨",
+        subscribe_btn: "Subscribe",
+        skip_btn: "Skip for now",
+        promo_note: "You can always subscribe later!",
+        question: "Question",
+        back: "Back",
+        result_title: "Your Result",
+        result_image: "Add result image here",
+        score_breakdown: "Your Dynamic Breakdown",
+        retake: "Retake Quiz",
+        share: "Share Result",
+        enjoyed: "Enjoyed this quiz?",
+        follow_more: "Follow",
+        for_more: "for more!",
+        alpha: "ALPHA",
+        beta: "BETA",
+        omega: "OMEGA",
+        enigma: "ENIGMA",
+        fun_facts: [
+          "🌙 Fun fact: Alphas make up about 15% of the Omegaverse population!",
+          "✨ Did you know? Enigmas are so rare that many don't believe they exist!",
+          "🐺 Wolf packs actually inspired the Omegaverse hierarchy!",
+          "💫 In some stories, your dynamic can influence your career path!",
+          "🌟 Betas are often the peacekeepers between Alphas and Omegas!",
+          "🔮 Some believe your dynamic is determined by the moon phase at birth!",
+          "💜 Omegas are known for their incredible empathy and intuition!",
+          "⚡ Alphas are said to have a commanding presence that others can sense!",
+          "🎭 Enigmas can sometimes mimic other dynamics perfectly!",
+          "🌙 The Omegaverse first became popular in fan fiction communities!"
+        ]
+      },
+      fr: {
+        privacy_title: "Politique de Confidentialité",
+        privacy_intro: "<strong class='text-purple-400'>Bienvenue !</strong> Avant de commencer votre voyage dans l'Omegaverse, veuillez lire les informations importantes suivantes :",
+        privacy_no_data_title: "🚫 Aucune Collecte de Données",
+        privacy_no_data: "Nous ne collectons, stockons ou partageons AUCUNE information personnelle. Vos réponses au quiz sont traitées localement dans votre navigateur et ne sont jamais envoyées à un serveur.",
+        privacy_entertainment_title: "🎮 Divertissement Uniquement",
+        privacy_entertainment: "Ce quiz est créé uniquement à des fins de divertissement. Les résultats sont fictifs et basés sur l'univers Omegaverse, un genre de fiction populaire. Ils ne reflètent pas de véritables traits de personnalité.",
+        privacy_cookies_title: "🍪 Pas de Cookies",
+        privacy_cookies: "Ce site n'utilise pas de cookies ni de technologies de suivi.",
+        privacy_age_title: "👤 Pour Tous les Âges",
+        privacy_age: "Ce contenu est approprié pour tous les publics et ne contient aucun matériel explicite.",
+        privacy_accept: "Je comprends que ceci est uniquement pour le divertissement et qu'aucune donnée personnelle n'est collectée.",
+        continue_btn: "Continuer",
+        intro_title: "Qu'est-ce que l'Omegaverse ?",
+        intro_subtitle: "Un guide interactif pour comprendre votre destinée",
+        image_placeholder: "Ajoutez votre image ici",
+        slide1_title: "Le Monde de l'Omegaverse",
+        slide1_text: "L'Omegaverse est un univers alternatif fascinant où les humains ont des genres secondaires au-delà du masculin et du féminin. Ce monde présente une hiérarchie unique inspirée de la dynamique des meutes de loups, créant de riches possibilités narratives dans la fiction, les mangas et les œuvres de fans.",
+        slide2_title: "Les Trois Dynamiques Principales",
+        slide2_text: "Les <strong class='text-red-400'>Alphas</strong> sont des leaders naturels, dominants et protecteurs. Les <strong class='text-green-400'>Bêtas</strong> sont des individus équilibrés qui forment la majorité. Les <strong class='text-blue-400'>Omégas</strong> sont des âmes bienveillantes avec une forte intelligence émotionnelle. Chacun a des forces uniques !",
+        slide3_title: "Le Mystérieux Enigma",
+        slide3_text: "Au-delà des trois dynamiques principales existe un type extrêmement rare : l'<strong class='text-purple-400'>Enigma</strong>. Ces individus défient toute classification, possédant des traits de toutes les dynamiques. Ils sont imprévisibles, puissants et entourés de mystère. Seulement 1 sur 10 000 sont des Enigmas !",
+        slide4_title: "Prêt pour Votre Quiz ?",
+        slide4_text: "Vous répondrez à 10 questions sur votre personnalité, vos instincts et vos préférences. Répondez honnêtement - il n'y a pas de mauvaises réponses ! Vos réponses révéleront quelle dynamique résonne le plus avec votre âme. La lune attend votre découverte ! 🌙",
+        previous: "Précédent",
+        next: "Suivant",
+        start_quiz: "Commencer le Quiz",
+        promo_title: "Avant de Commencer...",
+        promo_text: "Vous aimez le contenu Omegaverse ? Ne ratez pas mes edits bl (je suis fan de Passion!)",
+        promo_subscribe: "Abonnez-vous à",
+        promo_content: "✨ Une fille Fujoshi ✨",
+        subscribe_btn: "S'abonner",
+        skip_btn: "Passer pour l'instant",
+        promo_note: "Vous pouvez toujours vous abonner plus tard !",
+        question: "Question",
+        back: "Retour",
+        result_title: "Votre Résultat",
+        result_image: "Ajoutez l'image du résultat ici",
+        score_breakdown: "Votre Répartition Dynamique",
+        retake: "Refaire le Quiz",
+        share: "Partager le Résultat",
+        enjoyed: "Vous avez aimé ce quiz ?",
+        follow_more: "Suivez",
+        for_more: "pour plus !",
+        alpha: "ALPHA",
+        beta: "BÊTA",
+        omega: "OMÉGA",
+        enigma: "ENIGMA",
+        fun_facts: [
+          "🌙 Le saviez-vous ? Les Alphas représentent environ 15% de la population Omegaverse !",
+          "✨ Fait amusant : Les Enigmas sont si rares que beaucoup ne croient pas qu'ils existent !",
+          "🐺 Les meutes de loups ont inspiré la hiérarchie de l'Omegaverse !",
+          "💫 Dans certaines histoires, votre dynamique peut influencer votre carrière !",
+          "🌟 Les Bêtas sont souvent les médiateurs entre les Alphas et les Omégas !",
+          "🔮 Certains croient que votre dynamique est déterminée par la phase lunaire à la naissance !",
+          "💜 Les Omégas sont connus pour leur empathie et leur intuition incroyables !",
+          "⚡ On dit que les Alphas ont une présence imposante que les autres peuvent ressentir !",
+          "🎭 Les Enigmas peuvent parfois imiter parfaitement d'autres dynamiques !",
+          "🌙 L'Omegaverse est devenu populaire dans les communautés de fan fiction !"
+        ]
+      }
+    };
+    
+    // ========== QUESTIONS ==========
+    const questions = {
+      en: [
+        {
+          text: "When entering a room full of strangers, you typically...",
+          options: [
+            { text: "Immediately scan for the most important people to meet", scores: { alpha: 3, beta: 1, omega: 0, enigma: 1 } },
+            { text: "Find a comfortable spot and observe before engaging", scores: { alpha: 0, beta: 3, omega: 1, enigma: 1 } },
+            { text: "Gravitate toward anyone who seems welcoming", scores: { alpha: 0, beta: 1, omega: 3, enigma: 1 } },
+            { text: "Feel everyone's energy and adapt accordingly", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "In a crisis situation, your first instinct is to...",
+          options: [
+            { text: "Take charge and direct others", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Stay calm and help coordinate", scores: { alpha: 1, beta: 3, omega: 0, enigma: 1 } },
+            { text: "Comfort those who are scared or hurt", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Assess the situation and act unpredictably", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Your ideal weekend involves...",
+          options: [
+            { text: "Organizing an event or leading a group activity", scores: { alpha: 3, beta: 1, omega: 0, enigma: 0 } },
+            { text: "Spending quality time with close friends", scores: { alpha: 0, beta: 3, omega: 1, enigma: 1 } },
+            { text: "Cozy time at home with loved ones", scores: { alpha: 0, beta: 1, omega: 3, enigma: 0 } },
+            { text: "Something spontaneous - you never plan ahead", scores: { alpha: 1, beta: 0, omega: 0, enigma: 3 } }
+          ]
+        },
+        {
+          text: "When someone challenges your opinion, you...",
+          options: [
+            { text: "Stand your ground firmly and debate", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Consider their point and find middle ground", scores: { alpha: 0, beta: 3, omega: 1, enigma: 1 } },
+            { text: "Try to understand why they feel that way", scores: { alpha: 0, beta: 1, omega: 3, enigma: 0 } },
+            { text: "Play devil's advocate just to keep things interesting", scores: { alpha: 1, beta: 0, omega: 0, enigma: 3 } }
+          ]
+        },
+        {
+          text: "In a group project, you naturally...",
+          options: [
+            { text: "Become the leader and delegate tasks", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Work steadily on your assigned part", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Make sure everyone feels included and heard", scores: { alpha: 0, beta: 1, omega: 3, enigma: 0 } },
+            { text: "Take on whatever role is needed at the moment", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "How do you handle stress?",
+          options: [
+            { text: "Channel it into productivity and action", scores: { alpha: 3, beta: 1, omega: 0, enigma: 0 } },
+            { text: "Talk it through with someone you trust", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Seek comfort and reassurance from loved ones", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Retreat into your own unpredictable coping methods", scores: { alpha: 0, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Your scent would be described as...",
+          options: [
+            { text: "Strong, commanding - like cedar and spice", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Pleasant and neutral - like fresh linen", scores: { alpha: 0, beta: 3, omega: 0, enigma: 1 } },
+            { text: "Soft and sweet - like vanilla and honey", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Ever-changing and impossible to define", scores: { alpha: 0, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "When you see someone being treated unfairly...",
+          options: [
+            { text: "Step in immediately and confront the situation", scores: { alpha: 3, beta: 0, omega: 1, enigma: 1 } },
+            { text: "Find a diplomatic way to address it", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Comfort the person and offer emotional support", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Handle it in your own mysterious way", scores: { alpha: 1, beta: 1, omega: 0, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Your relationship style is...",
+          options: [
+            { text: "Protective and devoted - you'd do anything for your partner", scores: { alpha: 3, beta: 0, omega: 1, enigma: 0 } },
+            { text: "Equal and balanced - partnership is key", scores: { alpha: 0, beta: 3, omega: 0, enigma: 1 } },
+            { text: "Nurturing and caring - you put their needs first", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Intense and unpredictable - keeps them guessing", scores: { alpha: 1, beta: 0, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Under the full moon, you feel...",
+          options: [
+            { text: "Energized and powerful", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Peaceful and reflective", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Emotional and connected to others", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Something indescribable stirs within you", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        }
+      ],
+      fr: [
+        {
+          text: "En entrant dans une pièce pleine d'inconnus, vous...",
+          options: [
+            { text: "Repérez immédiatement les personnes importantes à rencontrer", scores: { alpha: 3, beta: 1, omega: 0, enigma: 1 } },
+            { text: "Trouvez un endroit confortable et observez avant d'agir", scores: { alpha: 0, beta: 3, omega: 1, enigma: 1 } },
+            { text: "Allez vers ceux qui semblent accueillants", scores: { alpha: 0, beta: 1, omega: 3, enigma: 1 } },
+            { text: "Ressentez l'énergie de chacun et vous adaptez", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "En situation de crise, votre premier instinct est de...",
+          options: [
+            { text: "Prendre les commandes et diriger les autres", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Rester calme et aider à coordonner", scores: { alpha: 1, beta: 3, omega: 0, enigma: 1 } },
+            { text: "Réconforter ceux qui ont peur ou sont blessés", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Évaluer la situation et agir de façon imprévisible", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Votre week-end idéal implique...",
+          options: [
+            { text: "Organiser un événement ou diriger une activité de groupe", scores: { alpha: 3, beta: 1, omega: 0, enigma: 0 } },
+            { text: "Passer du temps de qualité avec des amis proches", scores: { alpha: 0, beta: 3, omega: 1, enigma: 1 } },
+            { text: "Un moment cosy à la maison avec vos proches", scores: { alpha: 0, beta: 1, omega: 3, enigma: 0 } },
+            { text: "Quelque chose de spontané - vous ne planifiez jamais", scores: { alpha: 1, beta: 0, omega: 0, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Quand quelqu'un conteste votre opinion, vous...",
+          options: [
+            { text: "Défendez fermement votre position et débattez", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Considérez leur point de vue et trouvez un compromis", scores: { alpha: 0, beta: 3, omega: 1, enigma: 1 } },
+            { text: "Essayez de comprendre pourquoi ils pensent ainsi", scores: { alpha: 0, beta: 1, omega: 3, enigma: 0 } },
+            { text: "Jouez l'avocat du diable pour pimenter les choses", scores: { alpha: 1, beta: 0, omega: 0, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Dans un projet de groupe, vous...",
+          options: [
+            { text: "Devenez naturellement le leader et déléguez", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Travaillez régulièrement sur votre partie assignée", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Vous assurez que tout le monde se sente inclus", scores: { alpha: 0, beta: 1, omega: 3, enigma: 0 } },
+            { text: "Prenez le rôle nécessaire selon le moment", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Comment gérez-vous le stress ?",
+          options: [
+            { text: "Le canalisez en productivité et action", scores: { alpha: 3, beta: 1, omega: 0, enigma: 0 } },
+            { text: "En parlez avec quelqu'un de confiance", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Cherchez réconfort auprès de vos proches", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Vous repliez sur vos propres méthodes imprévisibles", scores: { alpha: 0, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Votre odeur serait décrite comme...",
+          options: [
+            { text: "Forte, imposante - comme le cèdre et les épices", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Agréable et neutre - comme du linge frais", scores: { alpha: 0, beta: 3, omega: 0, enigma: 1 } },
+            { text: "Douce et sucrée - comme la vanille et le miel", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Changeante et impossible à définir", scores: { alpha: 0, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Quand vous voyez quelqu'un traité injustement...",
+          options: [
+            { text: "Intervenez immédiatement et confrontez la situation", scores: { alpha: 3, beta: 0, omega: 1, enigma: 1 } },
+            { text: "Trouvez une façon diplomatique d'agir", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Réconfortez la personne et offrez votre soutien", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Gérez ça à votre façon mystérieuse", scores: { alpha: 1, beta: 1, omega: 0, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Votre style en relation est...",
+          options: [
+            { text: "Protecteur et dévoué - tout pour votre partenaire", scores: { alpha: 3, beta: 0, omega: 1, enigma: 0 } },
+            { text: "Égal et équilibré - le partenariat est clé", scores: { alpha: 0, beta: 3, omega: 0, enigma: 1 } },
+            { text: "Attentionné et bienveillant - leurs besoins d'abord", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Intense et imprévisible - les tenir en haleine", scores: { alpha: 1, beta: 0, omega: 1, enigma: 3 } }
+          ]
+        },
+        {
+          text: "Sous la pleine lune, vous vous sentez...",
+          options: [
+            { text: "Énergisé et puissant", scores: { alpha: 3, beta: 0, omega: 0, enigma: 1 } },
+            { text: "Paisible et réfléchi", scores: { alpha: 0, beta: 3, omega: 1, enigma: 0 } },
+            { text: "Émotionnel et connecté aux autres", scores: { alpha: 0, beta: 0, omega: 3, enigma: 1 } },
+            { text: "Quelque chose d'indescriptible s'éveille en vous", scores: { alpha: 1, beta: 1, omega: 1, enigma: 3 } }
+          ]
+        }
+      ]
+    };
+    
+    // ========== RESULTS DATA ==========
+    const resultsData = {
+      en: {
+        alpha: {
+          icon: "🔥",
+          color: "text-red-400",
+          bgGradient: "from-red-900/30 to-orange-900/30",
+          description: "You are an ALPHA - a natural born leader with commanding presence. Your protective instincts and unwavering confidence make others naturally look to you for guidance. You're passionate, decisive, and fiercely loyal to those in your pack.",
+          traits: ["Leader", "Protective", "Confident", "Decisive"]
+        },
+        beta: {
+          icon: "⚖️",
+          color: "text-green-400",
+          bgGradient: "from-green-900/30 to-teal-900/30",
+          description: "You are a BETA - the balanced heart of any pack. Your steady nature and diplomatic skills make you invaluable. You bring harmony wherever you go, bridging gaps between different personalities with ease and grace.",
+          traits: ["Balanced", "Diplomatic", "Reliable", "Adaptable"]
+        },
+        omega: {
+          icon: "💙",
+          color: "text-blue-400",
+          bgGradient: "from-blue-900/30 to-cyan-900/30",
+          description: "You are an OMEGA - blessed with extraordinary emotional intelligence and nurturing spirit. Your empathy and caring nature draw others to you. You create safe spaces and deep connections that others cherish deeply.",
+          traits: ["Empathetic", "Nurturing", "Intuitive", "Caring"]
+        },
+        enigma: {
+          icon: "✨",
+          color: "text-purple-400",
+          bgGradient: "from-purple-900/30 to-pink-900/30",
+          description: "You are an ENIGMA - the rarest of all dynamics! You defy all classification, possessing traits from every dynamic. Your unpredictable nature and mysterious aura make you utterly fascinating. You are one in ten thousand!",
+          traits: ["Mysterious", "Unique", "Powerful", "Unpredictable"]
+        }
+      },
+      fr: {
+        alpha: {
+          icon: "🔥",
+          color: "text-red-400",
+          bgGradient: "from-red-900/30 to-orange-900/30",
+          description: "Vous êtes un ALPHA - un leader né avec une présence imposante. Vos instincts protecteurs et votre confiance inébranlable font que les autres se tournent naturellement vers vous. Vous êtes passionné, décisif et farouchement loyal envers votre meute.",
+          traits: ["Leader", "Protecteur", "Confiant", "Décisif"]
+        },
+        beta: {
+          icon: "⚖️",
+          color: "text-green-400",
+          bgGradient: "from-green-900/30 to-teal-900/30",
+          description: "Vous êtes un BÊTA - le cœur équilibré de toute meute. Votre nature stable et vos compétences diplomatiques vous rendent inestimable. Vous apportez l'harmonie partout où vous allez, créant des ponts entre différentes personnalités.",
+          traits: ["Équilibré", "Diplomate", "Fiable", "Adaptable"]
+        },
+        omega: {
+          icon: "💙",
+          color: "text-blue-400",
+          bgGradient: "from-blue-900/30 to-cyan-900/30",
+          description: "Vous êtes un OMÉGA - béni d'une intelligence émotionnelle extraordinaire et d'un esprit bienveillant. Votre empathie et votre nature attentionnée attirent les autres vers vous. Vous créez des espaces sûrs et des connexions profondes.",
+          traits: ["Empathique", "Bienveillant", "Intuitif", "Attentionné"]
+        },
+        enigma: {
+          icon: "✨",
+          color: "text-purple-400",
+          bgGradient: "from-purple-900/30 to-pink-900/30",
+          description: "Vous êtes un ENIGMA - la plus rare de toutes les dynamiques ! Vous défiez toute classification, possédant des traits de chaque dynamique. Votre nature imprévisible et votre aura mystérieuse vous rendent absolument fascinant. Vous êtes un sur dix mille !",
+          traits: ["Mystérieux", "Unique", "Puissant", "Imprévisible"]
+        }
+      }
+    };
+    
+    // ========== STATE ==========
+    let currentLang = 'en';
+    let currentSlide = 0;
+    let currentQuestion = 0;
+    let answers = [];
+    let scores = { alpha: 0, beta: 0, omega: 0, enigma: 0 };
+    
+    // ========== BOT DIALOGUE SYSTEM ==========
+    const botDialogues = {
+      en: {
+        greeting: ["Hello! 👋 I'm your Omegaverse guide!", "Welcome, mysterious soul! 🌙", "Yo! Ready to discover your dynamic? 🐺"],
+        privacy: ["I'll keep your secrets safe! 🔒", "Your privacy matters to me!", "No data collected, just vibes! ✨"],
+        quiz_start: ["Let's find out who you really are! 🔮", "Time to discover your true nature!", "Get ready to be amazed! 💜"],
+        answer_alpha: ["Wow, very decisive! 🔥", "Alpha energy detected!", "That's the leader speaking! 👑"],
+        answer_beta: ["Balanced choice! ⚖️", "Very diplomatic!", "Peace and harmony vibes! 🌿"],
+        answer_omega: ["Such caring energy! 💙", "That's pure empathy!", "Beautiful soul moment! 🌸"],
+        answer_enigma: ["Interesting... very interesting... 🤔", "You're mysterious indeed! ✨", "Nobody's predictable but you!"],
+        before_result: ["The moment of truth arrives...", "Your destiny is revealed!", "🌙 Your dynamic awaits... 🌙"],
+        result_alpha: ["An ALPHA! Respect! 🔥", "The pack leader has arrived!", "Your dominance is undeniable! 👑"],
+        result_beta: ["A BETA! The balance keeper! ⚖️", "The glue of every pack!", "Harmony personified! 🌿"],
+        result_omega: ["An OMEGA! So precious! 💙", "The heart of the pack!", "Your love will change the world! 💜"],
+        result_enigma: ["...An ENIGMA?! 😱✨", "One in ten thousand found!", "You're absolutely legendary! 🌟"],
+        angry: ["Ouch! That hurt... 😤", "Hey, be gentle! 😠", "I'm sensitive you know! 💔"],
+        goodbye: ["See you soon, pack member! 🐺", "May the moon guide you! 🌙", "Until next time! 💜"]
+      },
+      fr: {
+        greeting: ["Salut! 👋 Je suis ton guide Omegaverse!", "Bienvenue, âme mystérieuse! 🌙", "Yo! Prêt à découvrir ta dynamique? 🐺"],
+        privacy: ["Tes secrets sont sûrs avec moi! 🔒", "Ta vie privée compte pour moi!", "Aucune donnée, que du vibe! ✨"],
+        quiz_start: ["Découvrons qui tu es vraiment! 🔮", "Temps de découvrir ta vraie nature!", "Prépare-toi à être étonné! 💜"],
+        answer_alpha: ["Wow, très décisif! 🔥", "Énergie Alpha détectée!", "C'est le leader qui parle! 👑"],
+        answer_beta: ["Choix équilibré! ⚖️", "Très diplomate!", "Vibes de paix et d'harmonie! 🌿"],
+        answer_omega: ["Quelle belle empathie! 💙", "C'est de la pure empathie!", "Moment d'âme belle! 🌸"],
+        answer_enigma: ["Intéressant... très intéressant... 🤔", "Tu es vraiment mystérieux! ✨", "Personne n'est imprévisible comme toi!"],
+        before_result: ["Le moment de vérité arrive...", "Ton destin est révélé!", "🌙 Ta dynamique t'attend... 🌙"],
+        result_alpha: ["Un ALPHA! Respect! 🔥", "Le leader de la meute est arrivé!", "Ta domination est indéniable! 👑"],
+        result_beta: ["Un BÊTA! Le gardien de l'équilibre! ⚖️", "Le ciment de chaque meute!", "L'harmonie incarnée! 🌿"],
+        result_omega: ["Un OMÉGA! Tellement précieux! 💙", "Le cœur de la meute!", "Ton amour changera le monde! 💜"],
+        result_enigma: ["...Un ENIGMA?! 😱✨", "Un sur dix mille trouvé!", "Tu es absolument légendaire! 🌟"],
+        angry: ["Ouch! Ça fait mal... 😤", "Hey, sois gentil! 😠", "Je suis sensible tu sais! 💔"],
+        goodbye: ["À bientôt, membre de la meute! 🐺", "Que la lune te guide! 🌙", "Au revoir! 💜"]
+      }
+    };
+    
+    // ========== INITIALIZATION ==========
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.opacity = Math.random() * 0.5 + 0.3;
+        starsContainer.appendChild(star);
+      }
+    }
+    
+    // ========== INITIALIZATION ==========
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.opacity = Math.random() * 0.5 + 0.3;
+        starsContainer.appendChild(star);
+      }
+    }
+    
+    function updateTranslations() {
+      const t = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+          el.innerHTML = t[key];
+        }
+      });
+    }
+    
+    function showScreen(screenId) {
+      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+      const screen = document.getElementById(screenId);
+      screen.classList.remove('hidden');
+      screen.querySelector('.glass-card, .fade-in')?.classList.add('fade-in');
+    }
+    
+    // ========== PRIVACY ==========
+    document.getElementById('accept-privacy').addEventListener('change', function() {
+      document.getElementById('privacy-continue-btn').disabled = !this.checked;
+    });
+    
+    function acceptPrivacy() {
+      if (document.getElementById('accept-privacy').checked) {
+        setTimeout(() => showScreen('intro-screen'), 500);
+      }
+    }
+    
+    // ========== TUTORIAL ==========
+    function updateSlide() {
+      document.querySelectorAll('.tutorial-slide').forEach((slide, i) => {
+        slide.classList.toggle('hidden', i !== currentSlide);
+      });
+      
+      document.getElementById('prev-slide-btn').classList.toggle('hidden', currentSlide === 0);
+      
+      const nextBtn = document.getElementById('next-slide-btn');
+      const isLastSlide = currentSlide === 3;
+      nextBtn.innerHTML = isLastSlide 
+        ? `<span data-i18n="start_quiz">${translations[currentLang].start_quiz}</span> 🚀`
+        : `<span data-i18n="next">${translations[currentLang].next}</span> →`;
+      
+      document.querySelectorAll('#slide-dots span').forEach((dot, i) => {
+        dot.className = `w-2 h-2 rounded-full ${i === currentSlide ? 'bg-purple-500' : 'bg-purple-900'}`;
+      });
+    }
+    
+    function nextSlide() {
+      if (currentSlide < 3) {
+        currentSlide++;
+        updateSlide();
+      } else {
+        showScreen('promo-screen');
+      }
+    }
+    
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+    
+    // ========== PROMO ==========
+    function skipPromo() {
+      startQuiz();
+    }
+    
+    // ========== QUIZ ==========
+    function startQuiz() {
+      currentQuestion = 0;
+      answers = [];
+      scores = { alpha: 0, beta: 0, omega: 0, enigma: 0 };
+      showScreen('quiz-screen');
+      renderQuestion();
+    }
+    
+    function renderQuestion() {
+      const q = questions[currentLang][currentQuestion];
+      document.getElementById('question-text').textContent = q.text;
+      document.getElementById('question-counter').textContent = `${currentQuestion + 1}/10`;
+      document.getElementById('progress-bar').style.width = `${(currentQuestion + 1) * 10}%`;
+      
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = q.options.map((opt, i) => `
+        <div class="option-card glass-card p-4 rounded-xl border border-purple-900/50 ${answers[currentQuestion] === i ? 'selected' : ''}" 
+             onclick="selectOption(${i})">
+          <span class="text-gray-200">${opt.text}</span>
+        </div>
+      `).join('');
+      
+      document.getElementById('prev-q-btn').classList.toggle('hidden', currentQuestion === 0);
+      document.getElementById('next-q-btn').classList.toggle('hidden', answers[currentQuestion] === undefined);
+      
+      const funFacts = translations[currentLang].fun_facts;
+      document.getElementById('fun-fact').textContent = funFacts[currentQuestion];
+    }
+    
+    function selectOption(index) {
+      answers[currentQuestion] = index;
+      
+      document.querySelectorAll('.option-card').forEach((card, i) => {
+        card.classList.toggle('selected', i === index);
+      });
+      
+      document.getElementById('next-q-btn').classList.remove('hidden');
+      
+      setTimeout(() => {
+        if (currentQuestion < 9) {
+          nextQuestion();
+        } else {
+          calculateResults();
+        }
+      }, 300);
+    }
+    
+    function nextQuestion() {
+      if (answers[currentQuestion] !== undefined && currentQuestion < 9) {
+        currentQuestion++;
+        renderQuestion();
+      } else if (currentQuestion === 9) {
+        calculateResults();
+      }
+    }
+    
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+    }
+    
+    function calculateResults() {
+      scores = { alpha: 0, beta: 0, omega: 0, enigma: 0 };
+      
+      answers.forEach((answerIndex, qIndex) => {
+        const q = questions[currentLang][qIndex];
+        const selectedOption = q.options[answerIndex];
+        Object.keys(selectedOption.scores).forEach(key => {
+          scores[key] += selectedOption.scores[key];
+        });
+      });
+      
+      let result = 'beta';
+      let maxScore = scores.beta;
+      
+      Object.keys(scores).forEach(key => {
+        if (scores[key] > maxScore) {
+          maxScore = scores[key];
+          result = key;
+        }
+      });
+      
+      const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+      const variance = Object.values(scores).map(s => Math.abs(s - totalScore / 4));
+      const avgVariance = variance.reduce((a, b) => a + b, 0) / 4;
+      
+      if (avgVariance < 3 && scores.enigma >= scores.alpha - 2 && scores.enigma >= scores.beta - 2 && scores.enigma >= scores.omega - 2) {
+        result = 'enigma';
+      }
+      
+      setTimeout(() => showResults(result), 1000);
+    }
+    
+    function showResults(result) {
+      const data = resultsData[currentLang][result];
+      const t = translations[currentLang];
+      
+      document.getElementById('result-icon').textContent = data.icon;
+      document.getElementById('result-type').textContent = t[result];
+      document.getElementById('result-type').className = `text-4xl md:text-5xl font-title font-bold mb-4 ${data.color}`;
+      document.getElementById('result-description').textContent = data.description;
+      
+      const resultCard = document.getElementById('result-card');
+      resultCard.className = `glass-card rounded-2xl p-6 md:p-10 text-center fade-in bg-gradient-to-br ${data.bgGradient}`;
+      
+      document.getElementById('result-traits').innerHTML = data.traits.map(trait => `
+        <div class="bg-black/30 rounded-lg py-2 px-3 text-sm ${data.color}">${trait}</div>
+      `).join('');
+      
+      const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+      document.getElementById('score-bars').innerHTML = ['alpha', 'beta', 'omega', 'enigma'].map(type => {
+        const percentage = Math.round((scores[type] / totalScore) * 100);
+        const colors = {
+          alpha: 'bg-red-500',
+          beta: 'bg-green-500',
+          omega: 'bg-blue-500',
+          enigma: 'bg-purple-500'
+        };
+        return `
+          <div class="flex items-center gap-2">
+            <span class="w-16 text-xs text-gray-400">${t[type]}</span>
+            <div class="flex-1 h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div class="${colors[type]} h-full rounded-full" style="width: ${percentage}%"></div>
+            </div>
+            <span class="w-10 text-xs text-gray-400 text-right">${percentage}%</span>
+          </div>
+        `;
+      }).join('');
+      
+      showScreen('results-screen');
+    }
+    
+    function restartQuiz() {
+      currentSlide = 0;
+      updateSlide();
+      showScreen('intro-screen');
+    }
+    
+    function shareResult() {
+      const resultType = document.getElementById('result-type').textContent;
+      const shareText = currentLang === 'fr' 
+        ? `🐺 J'ai fait le Quiz Omegaverse et je suis un ${resultType} ! Découvre ta dynamique : `
+        : `🐺 I took the Omegaverse Quiz and I'm an ${resultType}! Discover your dynamic: `;
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'Omegaverse Quiz',
+          text: shareText
+        });
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        
+        const btn = document.querySelector('[onclick="shareResult()"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = currentLang === 'fr' ? '✓ Copié !' : '✓ Copied!';
+        setTimeout(() => btn.innerHTML = originalText, 2000);
+      }
+    }
+    
+    // ========== ELEMENT SDK ==========
+    async function onConfigChange(cfg) {
+      document.getElementById('main-title').textContent = cfg.main_title || defaultConfig.main_title;
+      document.getElementById('channel-name').textContent = cfg.channel_name || defaultConfig.channel_name;
+      document.getElementById('channel-name-footer').textContent = cfg.channel_name || defaultConfig.channel_name;
+      
+      const youtubeUrl = cfg.youtube_url || defaultConfig.youtube_url;
+      document.querySelectorAll('a[href*="youtube.com"]').forEach(link => {
+        link.href = youtubeUrl;
+      });
+      
+      document.documentElement.style.setProperty('--bg-primary', cfg.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--bg-secondary', cfg.surface_color || defaultConfig.surface_color);
+      document.documentElement.style.setProperty('--text-primary', cfg.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--accent-primary', cfg.accent_color || defaultConfig.accent_color);
+      document.documentElement.style.setProperty('--accent-secondary', cfg.accent_secondary || defaultConfig.accent_secondary);
+      
+      const fontFamily = cfg.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Georgia, serif`;
+      
+      const baseSize = cfg.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => cfg.surface_color || defaultConfig.surface_color,
+              set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            },
+            {
+              get: () => cfg.accent_secondary || defaultConfig.accent_secondary,
+              set: (v) => { cfg.accent_secondary = v; window.elementSdk.setConfig({ accent_secondary: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => cfg.font_size || defaultConfig.font_size,
+            set: (v) => { cfg.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['main_title', cfg.main_title || defaultConfig.main_title],
+          ['channel_name', cfg.channel_name || defaultConfig.channel_name],
+          ['youtube_url', cfg.youtube_url || defaultConfig.youtube_url]
+        ])
+      });
+    }
+    
+    // ========== LANGUAGE BUTTONS ==========
+    document.getElementById('btn-en').addEventListener('click', function() {
+      currentLang = 'en';
+      updateTranslations();
+      setTimeout(() => showScreen('privacy-screen'), 300);
+    });
+    
+    document.getElementById('btn-fr').addEventListener('click', function() {
+      currentLang = 'fr';
+      updateTranslations();
+      setTimeout(() => showScreen('privacy-screen'), 300);
+    });
+    
+    // ========== STARTUP ==========
+    createStars();
+    
+    // ========== IMAGE LOADING ==========
+    function updateAllImages(cfg) {
+      const imageMap = {
+        'slide1-img': cfg.slide1_image_url,
+        'slide3-img': cfg.slide3_image_url,
+        'slide4-img': cfg.slide4_image_url,
+        'result-img': getResultImageUrl(cfg)
+      };
+      
+      Object.entries(imageMap).forEach(([id, url]) => {
+        const img = document.getElementById(id);
+        if (img && url) {
+          img.src = url;
+        }
+      });
+    }
+    
+    function getResultImageUrl(cfg) {
+      const resultType = document.getElementById('result-type')?.textContent?.toLowerCase() || 'alpha';
+      const typeMap = {
+        'alpha': cfg.result_alpha_image_url,
+        'beta': cfg.result_beta_image_url,
+        'omega': cfg.result_omega_image_url,
+        'enigma': cfg.result_enigma_image_url
+      };
+      return typeMap[resultType] || '';
+    }
+    
+    // Update onConfigChange to include images
+    const originalOnConfigChange = onConfigChange;
+    onConfigChange = async function(cfg) {
+      await originalOnConfigChange(cfg);
+      updateAllImages(cfg);
+    };
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9da9eb81f0973575',t:'MTc3MzIyNTQwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
